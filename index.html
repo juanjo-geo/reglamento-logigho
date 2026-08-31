@@ -218,6 +218,10 @@ td{padding:.85rem 1rem;border-bottom:1px solid var(--line);color:var(--ink-2);ve
 tr:last-child td{border-bottom:0}
 td:first-child{font-weight:700;color:var(--ink)}
 td.mono,th.mono{font-family:"JetBrains Mono",ui-monospace,monospace;font-variant-numeric:tabular-nums;white-space:nowrap}
+.horarios td{font-weight:400;color:var(--ink-2)}
+.horarios td[rowspan]{font-weight:700;color:var(--ink);vertical-align:middle}
+.horarios tr:has(td[rowspan]) td{border-bottom-color:transparent}
+.horarios td[rowspan]{border-bottom-color:var(--line)}
 td.empty{color:var(--ink-soft);font-weight:400}
 
 /* ---------- Línea de tiempo ---------- */
@@ -732,22 +736,24 @@ mark{background:var(--brand-soft);color:var(--ink);border-radius:3px;padding:0 .
       <p>Las horas de entrada y salida de los trabajadores serán definidas por la empresa y notificadas a los trabajadores, atendiendo las necesidades de la operación. Sin embargo, a manera enunciativa y de acuerdo con la implementación gradual de disminución de la jornada laboral en Colombia, se señalan las siguientes:</p>
 
       <div class="tabla-wrap">
-        <table>
+        <table class="horarios">
           <thead><tr><th>Área</th><th class="mono">Lunes</th><th class="mono">Martes</th><th class="mono">Miércoles</th><th class="mono">Jueves</th><th class="mono">Viernes</th><th class="mono">Sábado</th></tr></thead>
           <tbody>
-            <tr><td>Comercial</td><td class="mono">8:00 – 5:00</td><td class="mono">8:00 – 5:00</td><td class="mono">9:00 – 5:00</td><td class="mono">8:00 – 4:00</td><td class="mono">8:00 – 5:00</td><td class="mono">8:00 – 12:00</td></tr>
-            <tr><td>Bodega</td><td class="empty">—</td><td class="empty">—</td><td class="empty">—</td><td class="mono">8:00 – 4:00</td><td class="mono">7:00 – 3:00</td><td class="empty">—</td></tr>
-            <tr><td>Contable</td><td class="empty">—</td><td class="empty">—</td><td class="empty">—</td><td class="empty">—</td><td class="empty">—</td><td class="empty">—</td></tr>
-            <tr><td>Desarrollo</td><td class="empty">—</td><td class="empty">—</td><td class="empty">—</td><td class="empty">—</td><td class="empty">—</td><td class="empty">—</td></tr>
-            <tr><td>Analista de datos</td><td class="empty">—</td><td class="empty">—</td><td class="empty">—</td><td class="empty">—</td><td class="empty">—</td><td class="empty">—</td></tr>
-            <tr><td>Marketing</td><td class="empty">—</td><td class="empty">—</td><td class="empty">—</td><td class="empty">—</td><td class="empty">—</td><td class="empty">—</td></tr>
+            <tr><td rowspan="2">Comercial</td><td class="mono">8:00 – 5:00</td><td class="mono">8:00 – 5:00</td><td class="mono">8:00 – 4:00</td><td class="mono">9:00 – 5:00</td><td class="mono">8:00 – 5:00</td><td class="mono">8:00 – 12:00</td></tr>
+            <tr><td class="mono">8:00 – 5:00</td><td class="mono">8:00 – 5:00</td><td class="mono">9:00 – 5:00</td><td class="mono">8:00 – 4:00</td><td class="mono">8:00 – 5:00</td><td class="mono">8:00 – 12:00</td></tr>
+            <tr><td rowspan="2">Bodega</td><td class="mono">7:00 – 4:00</td><td class="mono">7:00 – 4:00</td><td class="mono">7:00 – 4:00</td><td class="mono">7:00 – 3:00</td><td class="mono">8:00 – 4:00</td><td class="mono">6:00 – 10:00</td></tr>
+            <tr><td class="empty">—</td><td class="empty">—</td><td class="empty">—</td><td class="mono">8:00 – 4:00</td><td class="mono">7:00 – 3:00</td><td class="empty">—</td></tr>
+            <tr><td>Contable</td><td class="mono">8:00 – 5:00</td><td class="mono">8:00 – 5:00</td><td class="mono">8:00 – 4:00</td><td class="mono">8:00 – 5:00</td><td class="mono">8:00 – 4:00</td><td class="mono">8:00 – 12:00</td></tr>
+            <tr><td>Desarrollo</td><td class="mono">8:00 – 4:40</td><td class="mono">8:00 – 4:40</td><td class="mono">8:00 – 4:40</td><td class="mono">8:00 – 4:40</td><td class="mono">8:00 – 4:40</td><td class="mono">8:00 – 11:40</td></tr>
+            <tr><td>Analista de datos</td><td class="mono">8:00 – 4:40</td><td class="mono">8:00 – 4:40</td><td class="mono">8:00 – 4:40</td><td class="mono">8:00 – 4:40</td><td class="mono">8:00 – 4:40</td><td class="mono">8:00 – 11:40</td></tr>
+            <tr><td>Marketing</td><td class="mono">8:00 – 4:40</td><td class="mono">8:00 – 4:40</td><td class="mono">8:00 – 4:40</td><td class="mono">8:00 – 4:40</td><td class="mono">8:00 – 4:40</td><td class="mono">8:00 – 11:40</td></tr>
           </tbody>
         </table>
       </div>
 
-      <div class="note warn">
-        <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3 2 20h20L12 3Z"/><path d="M12 10v4M12 17v.5"/></svg>
-        <p>Las celdas marcadas con «—» aparecen <strong>sin diligenciar en el documento aprobado</strong>. Los horarios de esas áreas los define y notifica la empresa conforme al Parágrafo 1.</p>
+      <div class="note info">
+        <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 7.5v.5"/></svg>
+        <p><strong>Comercial y Bodega tienen dos filas de horario</strong> en el documento fuente, correspondientes a dos turnos que rotan entre sí. Confirma con Talento Humano cuál te aplica. Las celdas «—» de la segunda fila de Bodega van en blanco en el original.</p>
       </div>
 
       <div class="para"><span class="pl">Parágrafo 1</span>
@@ -2285,7 +2291,10 @@ mark{background:var(--brand-soft);color:var(--ink);border-radius:3px;padding:0 .
   topBtn.addEventListener('click', function(){ window.scrollTo({top:0, behavior:'smooth'}); });
 
   /* ---- Buscador ---- */
-  var blocks = Array.prototype.slice.call(document.querySelectorAll('main .art'));
+  var blocks = Array.prototype.slice.call(document.querySelectorAll('#cap1 .art, #cap2 .art, main .art'))
+    .filter(function(el, i, a){ return a.indexOf(el) === i; });
+  blocks.forEach(function(b){ b.dataset.hay = b.textContent.toLowerCase(); });
+
   var navSections = sections.filter(function(s){ return s.id !== 'consulta' && s.id !== 'mapa'; });
 
   function norm(s){
